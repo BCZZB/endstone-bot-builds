@@ -1,17 +1,47 @@
-Endstone Bot 4.2.0 安装说明
+Endstone Bot 4.3.0 安装说明（加密发行包）
 
-请先用 python -V 查看服务器 Python 版本，再安装对应文件：
+【能用范围】
+- 基岩服务端 BDS：1.26.10 ~ 1.26.63（含 1.26.51.1 / 协议 2193、1.26.63.1 / 协议 2225）
+- 不支持：1.21.x 及更早（旧版登录链）、Java 版、ARM 架构
+- Endstone：0.11+（实测 0.11.11 / 0.11.16 可用）
+- Python：3.11 / 3.12 / 3.13 / 3.14 / 3.15
+- 系统：Windows 与 Linux 都支持（每个包内置两套运行时）
+- BDS >= 1.26.60 走 NetherNet，需 Node.js 18+
+- 必须先关闭正版验证：server.properties 中 online-mode=false 且 allow-list=false
 
-Python 3.11 -> endstone_bot-4.2.0-cp311-none-any.whl
-Python 3.12 -> endstone_bot-4.2.0-cp312-none-any.whl
-Python 3.13 -> endstone_bot-4.2.0-cp313-none-any.whl
-Python 3.14 -> endstone_bot-4.2.0-cp314-none-any.whl
-Python 3.15 -> endstone_bot-4.2.0-cp315-none-any.whl
+【第一步】查 Python 版本
+在服务端执行：python -V
+必须选用与 BDS 内置 Python 一致的版本。
+
+【第二步】下载对应文件
+  Python 3.11 -> endstone_bot-4.3.0-cp311-cp311-manylinux_2_17_x86_64.win_amd64.whl
+  Python 3.12 -> endstone_bot-4.3.0-cp312-cp312-manylinux_2_17_x86_64.win_amd64.whl
+  Python 3.13 -> endstone_bot-4.3.0-cp313-cp313-manylinux_2_17_x86_64.win_amd64.whl
+  Python 3.14 -> endstone_bot-4.3.0-cp314-cp314-manylinux_2_17_x86_64.win_amd64.whl
+  Python 3.15 -> endstone_bot-4.3.0-cp315-cp315-manylinux_2_17_x86_64.win_amd64.whl
 
 每个包同时支持 Windows 与 Linux，无需再区分系统。
 装错版本时 pip 会直接提示 not a supported wheel。
 
-安装示例（Python 3.12）：
-  pip install endstone_bot-4.2.0-cp312-none-any.whl
+【第三步】安装
+把 wheel 放进 BDS 的 plugins/ 目录，重启服务端。
+也可手动安装（以 Python 3.11 为例）：
+  pip install endstone_bot-4.3.0-cp311-cp311-manylinux_2_17_x86_64.win_amd64.whl
 
-安装后重启 Endstone 服务端即可。
+启动日志出现 [Bot] 版本自检：全部正常 即安装成功。
+
+【第四步】使用
+进服输入 /bot 打开菜单，或：
+  /bot spawn 名称        召唤假人
+  /bot list              查看假人
+  /bot here 名称         传送到身边
+  /bot say 名称 消息     发言
+  /bot doctor            版本与环境自检
+  /bot remove 名称       删除
+
+详细文档见 README.md 与 https://github.com/BCZZB/endstone-bot
+
+【常见问题】
+- 报缺少 pyarmor_runtime：装到旧版/不完整包，重新下载 4.3.0 对应版本。
+- doctor 显示版本错配：重新下载匹配 Python 版本的 wheel 覆盖安装。
+- 假人连不上：确认已关闭正版验证，且 BDS 在 1.26.10+；NetherNet 需 Node.js 18+。
