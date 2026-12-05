@@ -1,7 +1,11 @@
-Endstone Bot 4.3.1 安装说明（加密发行包）
+Endstone Bot 4.3.2 安装说明（加密发行包）
 
-4.3.1 修复：BDS 1.26.51（协议 2193）短 Pong 兜底用错协议导致登录失败。
+4.3.2 修复（两项）：
+1) 出生死锁：假人连上后不能移动、召唤停在出生点、传送无效（Endstone 0.11.11 /
+   BDS 1.26.51 只发 status=0 不发 status=3 导致）。现收到 StartGame 即主动出生。
+2) 1.26.51 协议探测：短 Pong 兜底默认协议 1001 改为 2193。
 此前在 config.json 手动写死 protocol: 2193 才能连上的，升级后可用回自动探测。
+升级必须重启服务端（bot reload 只重载配置，不重载插件代码）。
 
 【能用范围】
 - 基岩服务端 BDS：1.26.10 ~ 1.26.63（含 1.26.51.1 / 协议 2193、1.26.63.1 / 协议 2225）
@@ -17,11 +21,11 @@ Endstone Bot 4.3.1 安装说明（加密发行包）
 必须选用与 BDS 内置 Python 一致的版本。
 
 【第二步】下载对应文件
-  Python 3.11 -> endstone_bot-4.3.1-cp311-cp311-manylinux_2_17_x86_64.win_amd64.whl
-  Python 3.12 -> endstone_bot-4.3.1-cp312-cp312-manylinux_2_17_x86_64.win_amd64.whl
-  Python 3.13 -> endstone_bot-4.3.1-cp313-cp313-manylinux_2_17_x86_64.win_amd64.whl
-  Python 3.14 -> endstone_bot-4.3.1-cp314-cp314-manylinux_2_17_x86_64.win_amd64.whl
-  Python 3.15 -> endstone_bot-4.3.1-cp315-cp315-manylinux_2_17_x86_64.win_amd64.whl
+  Python 3.11 -> endstone_bot-4.3.2-cp311-cp311-manylinux_2_17_x86_64.win_amd64.whl
+  Python 3.12 -> endstone_bot-4.3.2-cp312-cp312-manylinux_2_17_x86_64.win_amd64.whl
+  Python 3.13 -> endstone_bot-4.3.2-cp313-cp313-manylinux_2_17_x86_64.win_amd64.whl
+  Python 3.14 -> endstone_bot-4.3.2-cp314-cp314-manylinux_2_17_x86_64.win_amd64.whl
+  Python 3.15 -> endstone_bot-4.3.2-cp315-cp315-manylinux_2_17_x86_64.win_amd64.whl
 
 每个包同时支持 Windows 与 Linux，无需再区分系统。
 装错版本时 pip 会直接提示 not a supported wheel。
@@ -29,7 +33,7 @@ Endstone Bot 4.3.1 安装说明（加密发行包）
 【第三步】安装
 把 wheel 放进 BDS 的 plugins/ 目录，重启服务端。
 也可手动安装（以 Python 3.11 为例）：
-  pip install endstone_bot-4.3.1-cp311-cp311-manylinux_2_17_x86_64.win_amd64.whl
+  pip install endstone_bot-4.3.2-cp311-cp311-manylinux_2_17_x86_64.win_amd64.whl
 
 启动日志出现 [Bot] 版本自检：全部正常 即安装成功。
 
@@ -45,6 +49,6 @@ Endstone Bot 4.3.1 安装说明（加密发行包）
 详细文档见 README.md 与 https://github.com/BCZZB/endstone-bot
 
 【常见问题】
-- 报缺少 pyarmor_runtime：装到旧版/不完整包，重新下载 4.3.1 对应版本。
+- 报缺少 pyarmor_runtime：装到旧版/不完整包，重新下载 4.3.2 对应版本。
 - doctor 显示版本错配：重新下载匹配 Python 版本的 wheel 覆盖安装。
 - 假人连不上：确认已关闭正版验证，且 BDS 在 1.26.10+；NetherNet 需 Node.js 18+。
