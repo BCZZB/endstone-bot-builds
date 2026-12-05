@@ -3,7 +3,7 @@
 本仓库存放 **Endstone Bot 的官方加密发行包（PyArmor 混淆）**。开箱即用，下载对应 Python 版本的 wheel 放进服务端 `plugins/` 目录即可。
 
 - 插件源码与文档：<https://github.com/BCZZB/endstone-bot>
-- 当前版本：**4.3.0**
+- 当前版本：**4.3.1**（修复 1.26.51 / 协议 2193 短 Pong 兜底用错协议导致登录失败）
 
 ## 这是什么
 
@@ -68,11 +68,11 @@
 
 | 你的 Python 版本 | 下载文件 |
 |------------------|----------|
-| 3.11 | `endstone_bot-4.3.0-cp311-cp311-manylinux_2_17_x86_64.win_amd64.whl` |
-| 3.12 | `endstone_bot-4.3.0-cp312-cp312-…whl` |
-| 3.13 | `endstone_bot-4.3.0-cp313-cp313-…whl` |
-| 3.14 | `endstone_bot-4.3.0-cp314-cp314-…whl` |
-| 3.15 | `endstone_bot-4.3.0-cp315-cp315-…whl` |
+| 3.11 | `endstone_bot-4.3.1-cp311-cp311-manylinux_2_17_x86_64.win_amd64.whl` |
+| 3.12 | `endstone_bot-4.3.1-cp312-cp312-…whl` |
+| 3.13 | `endstone_bot-4.3.1-cp313-cp313-…whl` |
+| 3.14 | `endstone_bot-4.3.1-cp314-cp314-…whl` |
+| 3.15 | `endstone_bot-4.3.1-cp315-cp315-…whl` |
 
 每个文件同时支持 Windows 与 Linux，无需再区分系统。装错 Python 版本 pip 会提示 `not a supported wheel`。
 
@@ -84,7 +84,7 @@
 
 也可手动安装：
 ```bash
-pip install endstone_bot-4.3.0-cp311-cp311-manylinux_2_17_x86_64.win_amd64.whl
+pip install endstone_bot-4.3.1-cp311-cp311-manylinux_2_17_x86_64.win_amd64.whl
 ```
 
 ## 使用方法
@@ -115,7 +115,7 @@ pip install endstone_bot-4.3.0-cp311-cp311-manylinux_2_17_x86_64.win_amd64.whl
 
 ## 常见问题
 
-**启动报缺少 `pyarmor_runtime`？** 说明装到了旧版（4.2.0）或不完整包，重新下载本仓库 4.3.0 的对应版本。
+**启动报缺少 `pyarmor_runtime`？** 说明装到了旧版（4.2.0）或不完整包，重新下载本仓库 4.3.1 的对应版本。
 
 **`/bot doctor` 显示"版本错配"？** 包元数据与插件层版本不一致，重新下载匹配版本的 wheel 覆盖安装。
 
@@ -128,8 +128,9 @@ pip install endstone_bot-4.3.0-cp311-cp311-manylinux_2_17_x86_64.win_amd64.whl
 
 ## 版本历史
 
+- **4.3.1**：修复 BDS 1.26.51（协议 2193）登录失败——短 Pong 兜底默认协议由过时的 `1001/1.26.32.2` 更新为 `2193/1.26.51`；自检协议表补充 `2193→1.26.51`；断开提示不再误导为正版验证问题。若你此前是在 `config.json` 里手动写死 `protocol: 2193` 才连上，升级后可用回自动探测。
 - **4.3.0**：纯协议客户端；双传输自动探测；新增版本与系统兼容性自检；修复 4 项 bug（协议号写死、坐标不持久化、实体包污染坐标、兜底协议号为 0）。
-- 4.2.0：PyArmor 加密发行包（已被 4.3.0 取代）。
+- 4.2.0：PyArmor 加密发行包（已被 4.3.1 取代）。
 
 ## 开源边界
 
